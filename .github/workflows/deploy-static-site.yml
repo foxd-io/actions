@@ -276,6 +276,8 @@ jobs:
 
   deploy:
     needs: build
+    # Without this, a skipped content job further up the chain skips deploy too.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # The only job with Google Cloud access. It runs no repository code: no
